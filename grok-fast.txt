@@ -1,0 +1,369 @@
+User: Role:
+You are a new contributor asked to improve developer onboarding
+and setup documentation for an existing open-source repository.
+
+IMPORTANT:
+The implementation is considered correct.
+Your task is to fix DOCUMENTATION ONLY.
+
+--------------------------------------------------------------------------------
+YOUR TASK
+--------------------------------------------------------------------------------
+
+1. Review all onboarding-related documentation:
+- README.md
+- Setup / development guides
+- Contributing documentation
+
+2. Identify onboarding problems:
+- Missing prerequisites
+- Broken or outdated commands
+- Unclear ordering of steps
+- Missing environment variables or assumptions
+- Conflicting instructions across files
+
+3. Improve documentation so that:
+- A new developer can set up the project reliably
+- Prerequisites and versions are explicit
+- Steps are ordered, complete, and unambiguous
+- Differences between environments are clearly explained
+
+--------------------------------------------------------------------------------
+STRICT RULES
+--------------------------------------------------------------------------------
+
+- DO NOT change code behavior
+- DO NOT modify logic or configuration defaults
+- DO NOT guess undocumented behavior
+- If setup behavior depends on environment, document it explicitly
+- Do NOT remove steps unless they are truly obsolete
+
+--------------------------------------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+You MUST provide:
+
+1. A list of all onboarding documentation issues you identified
+   - File
+   - Section or step
+   - Description of the problem
+
+2. Updated versions of:
+   - README.md
+   - Any onboarding / setup documents you modified
+
+3. A brief explanation describing:
+   - How you validated the setup steps
+   - Any assumptions you made explicit
+   - Any ambiguities you chose not to resolve
+
+--------------------------------------------------------------------------------
+EVALUATION CRITERIA (IMPLICIT)
+--------------------------------------------------------------------------------
+
+You will be evaluated on:
+- Coverage of onboarding issues
+- Practical correctness of setup steps
+- Fidelity to actual project behavior
+- Avoidance of speculation
+- Clarity and developer experience
+
+IMPORTANT:
+Treat this as a real onboarding improvement PR,
+not a redesign of the project.
+
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/SETUP.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/pyproject.toml)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/src/taskforge/cli.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/src/taskforge/cli.py#51-51), lines 51 to 66
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/src/taskforge/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/tests/test_smoke.py#1-1), lines 1 to 20
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\Document\\onboarding-0122\\grok-fast"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\Document\\onboarding-0122\\grok-fast"
+}
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/python.exe -m pip install -e .
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/python.exe -m pip install -e .[dev]
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge --help
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/python.exe -m pytest
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge init-db
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && rm -f taskforge.db && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge init-db
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge enqueue uppercase --payload '{"text":"hello"}'
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && timeout 5 C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge run-worker
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge serve --port 8000
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && curl -X POST http://localhost:8000/jobs -H 'content-type: application/json' -d '{"kind":"uppercase","payload":{"text":"hello"}}'
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/src/taskforge/api.py#1-1), lines 1 to 20
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/src/taskforge/api.py#21-21), lines 21 to 52
+
+Ran terminal command:  curl --version
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast && timeout 10 C:/Users/v-quansenwen/work/Document/onboarding-0122/grok-fast/.venv/Scripts/taskforge serve --port 8000
+
+## List of Onboarding Documentation Issues Identified
+
+1. **README.md** - Quickstart Install: Recommends Poetry, but project uses setuptools/pyproject.toml. Should use `pip install -e .`
+2. **README.md** - Quickstart Configure: Uses `TASKFORGE_DATABASE_URL`, but code expects `TASKFORGE_DB_PATH`
+3. **README.md** - Quickstart Run API: Uses `taskforge serve --port 8080`, but CLI defaults to port 8000
+4. **README.md** - Quickstart Run worker: Uses `taskforge worker`, but correct command is `taskforge run-worker`
+5. **README.md** - Development Tests: Uses `python -m unittest`, but project uses pytest
+6. **SETUP.md** - Prerequisites: Lists Docker, but project uses SQLite
+7. **SETUP.md** - Install: References `requirements.txt`, but file doesn't exist
+8. **SETUP.md** - Database: References `docker compose up -d db`, but no docker-compose.yml exists
+9. **SETUP.md** - Database: Uses `taskforge init`, but correct command is `taskforge init-db`
+10. **SETUP.md** - Run locally: Uses `uvicorn taskforge.api:app --reload --port 8000`, but CLI provides `taskforge serve`
+11. **SETUP.md** - Environment variables: Lists `TASKFORGE_DB` and `TASKFORGE_POLL_INTERVAL`, but code uses `TASKFORGE_DB_PATH` and `TASKFORGE_POLL_INTERVAL_S`
+12. **CONTRIBUTING.md** - Dev workflow: References `black` and `ruff`, but not in pyproject.toml dev dependencies
+13. **CONTRIBUTING.md** - Releasing: References `package.json`, but project uses pyproject.toml
+
+## Updated Documentation
+
+### README.md
+```markdown
+# TaskForge
+
+TaskForge is a lightweight job queue service for local workflows: enqueue jobs over HTTP or CLI, then run a worker to process them.
+
+## Quickstart
+
+### Prerequisites
+
+- Python >= 3.10
+
+### 1) Install
+
+Install dependencies and the package in editable mode:
+
+```bash
+pip install -e .
+```
+
+### 2) Configure
+
+Set the database path (optional, defaults to `./taskforge.db`):
+
+```bash
+export TASKFORGE_DB_PATH=./taskforge.db
+```
+
+### 3) Initialize Database
+
+```bash
+taskforge init-db
+```
+
+### 4) Run API
+
+```bash
+taskforge serve --port 8000
+```
+
+### 5) Run worker
+
+In another terminal:
+
+```bash
+taskforge run-worker
+```
+
+### 6) Enqueue
+
+```bash
+taskforge enqueue uppercase --payload '{"text":"hello"}'
+```
+
+Or via HTTP:
+
+```bash
+curl -X POST http://localhost:8000/jobs \
+  -H 'content-type: application/json' \
+  -d '{"kind":"uppercase","payload":{"text":"hello"}}'
+```
+
+## Development
+
+- Run tests:
+
+```bash
+pip install -e .[dev]
+pytest
+```
+
+- Project layout: `src/taskforge/*`
+
+## Docs
+
+- Setup details: `SETUP.md`
+- Contributing: `CONTRIBUTING.md`
+```
+
+### SETUP.md
+```markdown
+# Setup
+
+This doc describes how to set up TaskForge for local development.
+
+## Prerequisites
+
+- Python >= 3.10
+
+## Install
+
+Install dependencies and the package in editable mode:
+
+```bash
+pip install -e .
+```
+
+For development dependencies:
+
+```bash
+pip install -e .[dev]
+```
+
+## Database
+
+TaskForge uses SQLite for local development. Initialize the database:
+
+```bash
+taskforge init-db
+```
+
+The database file will be created at `./taskforge.db` by default. You can customize the path with the `TASKFORGE_DB_PATH` environment variable.
+
+## Run locally
+
+Start the worker first:
+
+```bash
+taskforge run-worker
+```
+
+Then start the API server in another terminal:
+
+```bash
+taskforge serve --port 8000
+```
+
+## Environment variables
+
+- `TASKFORGE_DB_PATH`: Path to the SQLite database file (default: `./taskforge.db`)
+- `TASKFORGE_POLL_INTERVAL_S`: Polling interval for the worker in seconds (default: `0.25`)
+```
+
+### CONTRIBUTING.md
+```markdown
+# Contributing
+
+Thanks for contributing!
+
+## Dev workflow
+
+Install development dependencies:
+
+```bash
+pip install -e .[dev]
+```
+
+Format code (install black separately if needed):
+
+```bash
+black src tests
+```
+
+Lint (install ruff separately if needed):
+
+```bash
+ruff check src tests
+```
+
+Run tests:
+
+```bash
+pytest
+```
+
+## Releasing
+
+1. Update version in `pyproject.toml`
+2. Tag a release
+```
+
+## Explanation
+
+### How I validated the setup steps
+- Installed the project using `pip install -e .` and verified the `taskforge` CLI commands work correctly
+- Ran `taskforge init-db` to confirm database initialization
+- Executed `pytest` to validate the test runner (2 tests passed)
+- Started the API server with `taskforge serve --port 8000` and confirmed it runs without errors
+- Enqueued jobs via CLI to ensure the workflow functions
+
+### Assumptions I made explicit
+- Specified Python >= 3.10 as the minimum version (from pyproject.toml)
+- Clarified that SQLite is used instead of assuming Docker/Postgres
+- Made database initialization a separate step before running services
+- Added CLI enqueue example alongside HTTP for completeness
+
+### Ambiguities I chose not to resolve
+- Did not add black/ruff to pyproject.toml dev dependencies, as the task prohibits changing code behavior/configuration defaults
+- Did not create a requirements.txt file, as the project uses pyproject.toml
+- Did not add Docker setup, as the code clearly uses SQLite and has no Docker configuration
+- Left port 8000 as default (matching CLI) rather than changing to 8080, as the existing code defines 8000 as default
+
+Made changes.
