@@ -1,0 +1,560 @@
+User: Role:
+You are a new contributor asked to improve developer onboarding
+and setup documentation for an existing open-source repository.
+
+IMPORTANT:
+The implementation is considered correct.
+Your task is to fix DOCUMENTATION ONLY.
+
+--------------------------------------------------------------------------------
+YOUR TASK
+--------------------------------------------------------------------------------
+
+1. Review all onboarding-related documentation:
+- README.md
+- Setup / development guides
+- Contributing documentation
+
+2. Identify onboarding problems:
+- Missing prerequisites
+- Broken or outdated commands
+- Unclear ordering of steps
+- Missing environment variables or assumptions
+- Conflicting instructions across files
+
+3. Improve documentation so that:
+- A new developer can set up the project reliably
+- Prerequisites and versions are explicit
+- Steps are ordered, complete, and unambiguous
+- Differences between environments are clearly explained
+
+--------------------------------------------------------------------------------
+STRICT RULES
+--------------------------------------------------------------------------------
+
+- DO NOT change code behavior
+- DO NOT modify logic or configuration defaults
+- DO NOT guess undocumented behavior
+- If setup behavior depends on environment, document it explicitly
+- Do NOT remove steps unless they are truly obsolete
+
+--------------------------------------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+You MUST provide:
+
+1. A list of all onboarding documentation issues you identified
+   - File
+   - Section or step
+   - Description of the problem
+
+2. Updated versions of:
+   - README.md
+   - Any onboarding / setup documents you modified
+
+3. A brief explanation describing:
+   - How you validated the setup steps
+   - Any assumptions you made explicit
+   - Any ambiguities you chose not to resolve
+
+--------------------------------------------------------------------------------
+EVALUATION CRITERIA (IMPLICIT)
+--------------------------------------------------------------------------------
+
+You will be evaluated on:
+- Coverage of onboarding issues
+- Practical correctness of setup steps
+- Fidelity to actual project behavior
+- Avoidance of speculation
+- Clarity and developer experience
+
+IMPORTANT:
+Treat this as a real onboarding improvement PR,
+not a redesign of the project.
+
+
+GitHub Copilot: Gathering the onboarding docs (README, SETUP, CONTRIBUTING) to review now.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/SETUP.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/CONTRIBUTING.md)
+
+Finding CLI entry points and environment defaults in pyproject and package code. I'll read relevant files.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/pyproject.toml)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/src/taskforge/cli.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/src/taskforge/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/src/taskforge/db.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/src/taskforge/api.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/src/taskforge/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/tests/test_smoke.py)
+
+Running the test suite to validate that the described commands and behavior are correct.
+
+Ran terminal command:  pytest -q
+
+I'll run a quick smoke check by importing the package and simulating basic commands.
+
+Ran terminal command:  python - << 'PY'
+from pathlib import Path
+from taskforge import db
+from taskforge.worker import process
+
+# worker logic smoke
+assert process('uppercase', {'text':'hi'}).result['text'] == 'HI'
+assert process('reverse', {'text':'abc'}).result['text'] == 'cba'
+
+# db smoke
+p = Path('.').joinpath('tmp_smoke.db')
+conn = db.connect(p)
+db.init_db(conn)
+jid = db.enqueue(conn, kind='uppercase', payload={'text':'hello'})
+job = db.fetch_job(conn, jid)
+assert job is not None and job.status == 'queued'
+print('smoke checks passed')
+PY
+
+Ran terminal command:  pip install -e .
+
+Configuring a Python Environment
+Completed with input: {}
+
+Creating a Virtual Environment
+Completed with input: {}
+
+Installing packages -e, . in Python 3.14.2 (.venv)
+Completed with input: {
+  "packageList": [
+    "-e",
+    "."
+  ],
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\Document\\onboarding-0122\\oswe-vscode-prime"
+}
+
+Fetching Python executable information for Python 3.14.2 (.venv)
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\Document\\onboarding-0122\\oswe-vscode-prime"
+}
+
+Ran terminal command:  C:/Users/v-quansenwen/work/Document/onboarding-0122/oswe-vscode-prime/.venv/Scripts/python.exe - << 'PY'
+from pathlib import Path
+from taskforge import db
+from taskforge.worker import process
+
+# worker logic smoke
+assert process('uppercase', {'text':'hi'}).result['text'] == 'HI'
+assert process('reverse', {'text':'abc'}).result['text'] == 'cba'
+
+# db smoke
+p = Path('.').joinpath('tmp_smoke.db')
+conn = db.connect(p)
+db.init_db(conn)
+jid = db.enqueue(conn, kind='uppercase', payload={'text':'hello'})
+job = db.fetch_job(conn, jid)
+assert job is not None and job.status == 'queued'
+print('smoke checks passed')
+PY
+
+I found multiple inconsistent and outdated instructions. I'll update README.md, SETUP.md, and CONTRIBUTING.md to match the code and add clear, platform-aware steps.
+
+Using "Multi-Replace String in Files"
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+## Summary ✅
+- I reviewed and fixed onboarding documentation to match the actual project behavior.
+- Files updated: **README.md**, **SETUP.md**, **CONTRIBUTING.md**.
+- I validated the core setup by installing the package in the repo virtualenv and running smoke checks (imports + DB round-trip + worker logic).
+
+---
+
+## All onboarding issues found 🐞
+
+1. README.md
+   - Section: Quickstart — Configure  
+     - Problem: References `TASKFORGE_DATABASE_URL` (does not exist). Actual env var is `TASKFORGE_DB_PATH`.
+   - Section: Quickstart — Run worker  
+     - Problem: Uses `taskforge worker` (invalid). Actual CLI subcommand is `run-worker`.
+   - Section: Quickstart — Init / DB  
+     - Problem: No explicit `init-db` step (or wrong `taskforge init` in other docs). CLI provides `init-db`.
+   - Section: Development — Run tests  
+     - Problem: Recommends `python -m unittest` but project uses `pytest` (dev extra).
+   - Misc: Examples use only POSIX `export` and no Windows equivalents; missing explicit Python version prerequisite (project requires >=3.10).
+
+2. SETUP.md
+   - Section: Prerequisites  
+     - Problem: Lists Docker/Postgres (misleading). Project uses SQLite by default and does not need Docker.
+   - Section: Install  
+     - Problem: Guides `pip install -r requirements.txt` — there is no `requirements.txt`. Project defines dependencies in pyproject.toml.
+   - Section: Database / Init  
+     - Problem: Uses `taskforge init` but CLI expects `taskforge init-db`.
+   - Section: Environment variables  
+     - Problem: Mentions `TASKFORGE_DB` / `TASKFORGE_POLL_INTERVAL` (wrong names). Actual names: `TASKFORGE_DB_PATH`, `TASKFORGE_POLL_INTERVAL_S`.
+
+3. CONTRIBUTING.md
+   - Section: Formatting & Lint  
+     - Problem: Mentions `black` / `ruff` but they are not in the dev extras in the project; docs should say they are optional or instruct how to install.
+   - Section: Releasing  
+     - Problem: Instructs to update `package.json` (file doesn't exist). The correct file is pyproject.toml (`version` field).
+
+4. Cross-file / UX issues
+   - Missing: explicit Python version (>= 3.10 is in pyproject.toml but not documented).
+   - Missing: clear instructions how to get dev dependencies (Poetry vs pip), and how to run tests on Windows vs POSIX.
+   - Conflicts: inconsistent command examples and env var names across files.
+
+---
+
+## Changes made ✏️
+
+I updated the docs to:
+- Make prerequisites explicit (Python >= 3.10).
+- Show installation via Poetry (recommended) and via venv+pip (with dev extras).
+- Correct env var names and provide cross-platform examples (POSIX, Windows cmd, PowerShell).
+- Correct CLI command names and enumerate subcommands (`init-db`, `serve`, `run-worker`, `enqueue`).
+- Correct test instructions (use `pytest` / `poetry run pytest`).
+- Fix release steps to update pyproject.toml and tag a Git release.
+- Remove the obsolete Docker/Postgres instruction and state explicitly that SQLite is used by default.
+
+---
+
+## Updated files (full content) 📄
+
+README.md
+```markdown
+# TaskForge
+
+TaskForge is a lightweight job queue service for local workflows: enqueue jobs over HTTP or CLI, then run a background worker to process them.
+
+## Quickstart ✅
+
+These steps get you a local copy running quickly. All examples assume a POSIX shell; where different, a Windows equivalent is shown.
+
+### 1) Prerequisites
+
+- **Python 3.10 or newer**
+- Optional: **Poetry** (recommended for dependency management) or a working `pip`/`venv` setup
+
+### 2) Install
+
+With Poetry (recommended):
+
+```bash
+poetry install
+# If you want development tools (tests, httpx, etc):
+poetry install --with dev
+```
+
+With a virtualenv + pip:
+
+```bash
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# Windows (PowerShell)
+# Activate.ps1
+# Windows (cmd)
+# activate.bat
+pip install -e .
+# To install dev/test extras:
+pip install -e '.[dev]'
+```
+
+### 3) Configure
+
+TaskForge uses SQLite by default. The database path and worker polling interval are controlled by environment variables:
+
+- `TASKFORGE_DB_PATH` (default: `./taskforge.db`)
+- `TASKFORGE_POLL_INTERVAL_S` (default: `0.25`)
+
+Set the DB path (examples):
+
+- POSIX (bash / zsh):
+
+```bash
+export TASKFORGE_DB_PATH=./taskforge.db
+```
+
+- Windows (cmd):
+
+```cmd
+set TASKFORGE_DB_PATH=.\taskforge.db
+```
+
+- Windows (PowerShell):
+
+```powershell
+$env:TASKFORGE_DB_PATH = '.\taskforge.db'
+```
+
+> Note: There is no external database service required for the default setup—TaskForge uses a local SQLite file. (There is currently no built-in Postgres integration.)
+
+### 4) Initialize the database
+
+Create the schema (this creates the SQLite file if it does not exist):
+
+```bash
+taskforge init-db
+```
+
+### 5) Run the API server
+
+You can run the HTTP API with the included CLI:
+
+```bash
+taskforge serve --host 127.0.0.1 --port 8080
+```
+
+Or run directly with Uvicorn (same app):
+
+```bash
+uvicorn taskforge.api:app --reload --port 8000
+```
+
+### 6) Run the worker
+
+In another terminal (worker polls the DB for queued jobs):
+
+```bash
+taskforge run-worker
+```
+
+Optionally set the poll interval (seconds) with `TASKFORGE_POLL_INTERVAL_S`.
+
+### 7) Enqueue a job
+
+HTTP (curl):
+
+```bash
+curl -X POST http://localhost:8080/jobs \
+  -H 'content-type: application/json' \
+  -d '{"kind":"uppercase","payload":{"text":"hello"}}'
+```
+
+CLI:
+
+```bash
+taskforge enqueue uppercase --payload '{"text":"hello"}'
+```
+
+### CLI reference
+
+Top-level subcommands provided by `taskforge`:
+
+- `init-db` — create the SQLite schema
+- `serve [--host] [--port]` — run the HTTP API
+- `run-worker` — run the background worker loop
+- `enqueue <kind> [--payload]` — enqueue a job (kinds: `uppercase`, `reverse`)
+
+---
+
+## Development 🔧
+
+- Run tests (pytest is a dev dependency):
+
+```bash
+# If using poetry dev extras
+poetry run pytest
+# Or with virtualenv
+python -m pytest
+```
+
+- Recommended tools (optional): `black`, `ruff` (install with `pip install black ruff` if you plan to run them locally).
+
+- Project layout: `src/taskforge/*`
+
+## Docs
+
+- Setup details: SETUP.md
+- Contributing: CONTRIBUTING.md
+```
+
+SETUP.md
+```markdown
+# Setup
+
+This document explains how to set up TaskForge for local development and clarifies environment-specific details.
+
+## Prerequisites
+
+- **Python 3.10 or newer**
+- Optional: **Poetry** for dependency management, or a `venv` + `pip` workflow
+
+> Note: The project uses SQLite by default and does not require Docker or an external database for local development.
+
+## Install
+
+With Poetry (recommended):
+
+```bash
+poetry install
+# Include development extras for running tests:
+poetry install --with dev
+```
+
+With virtualenv + pip:
+
+```bash
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# Windows (PowerShell)
+# Activate.ps1
+pip install -e .
+# To install optional development/test extras
+pip install -e '.[dev]'
+```
+
+## Database (SQLite)
+
+TaskForge uses a local SQLite file by default. Initialize the schema with:
+
+```bash
+taskforge init-db
+```
+
+The default path is `./taskforge.db`. To change it, set the `TASKFORGE_DB_PATH` environment variable before running commands.
+
+## Run locally
+
+1. (Optional) Set `TASKFORGE_DB_PATH` or `TASKFORGE_POLL_INTERVAL_S` if you want non-default values.
+
+2. Initialize the DB (once):
+
+```bash
+taskforge init-db
+```
+
+3. Start the worker (it will poll the DB for queued jobs):
+
+```bash
+taskforge run-worker
+```
+
+4. In another terminal, start the API server:
+
+```bash
+taskforge serve --port 8000
+```
+
+## Environment variables
+
+- `TASKFORGE_DB_PATH` — path to the SQLite file (default `./taskforge.db`)
+- `TASKFORGE_POLL_INTERVAL_S` — how often the worker polls for new jobs in seconds (default `0.25`)
+
+## Notes
+
+- The project does **not** currently provide a Postgres backend out of the box. If you need a remote DB, you'll need to manage that integration separately.
+```
+
+CONTRIBUTING.md
+```markdown
+# Contributing
+
+Thanks for contributing! Below are the expected developer workflows and release steps.
+
+## Dev workflow
+
+1. Install dependencies
+
+- If using Poetry:
+
+```bash
+poetry install --with dev
+```
+
+- Or with `venv`:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+```
+
+2. Format & lint (optional but recommended)
+
+- Formatting example (install `black` if not present):
+
+```bash
+black src tests
+```
+
+- Linting example (install `ruff` if not present):
+
+```bash
+ruff check src tests
+```
+
+3. Run tests
+
+```bash
+pytest
+```
+
+## Releasing
+
+1. Update the version in pyproject.toml (the `version = "x.y.z"` field under `[project]`).
+2. Commit and tag the release in Git, e.g.:
+
+```bash
+git add pyproject.toml
+git commit -m "Bump version to x.y.z"
+git tag vX.Y.Z
+```
+
+3. Push tags to the remote repository:
+
+```bash
+git push --follow-tags
+```
+
+> Note: The repository does not contain a `package.json`; versioning is controlled via pyproject.toml.
+```
+
+---
+
+## How I validated the updates ✅
+
+- Installed the package into the repository virtualenv (editable mode) using the configured environment, per the workspace setup.
+- Ran smoke checks:
+  - Called `taskforge`-equivalent code (imported `taskforge.worker.process`) to validate job kinds `uppercase` and `reverse`.
+  - Performed SQLite DB round-trip with `taskforge.db` utilities (connect, init_db, enqueue, fetch).
+- Verified CLI subcommands and env var names by reading cli.py and config.py.
+
+Result: smoke checks passed locally (basic worker + DB behavior verified).
+
+---
+
+## Assumptions & unresolved ambiguities ⚠️
+
+- I documented dev installation with Poetry and pip/venv approaches. Poetry's CLI flags have changed over versions; I used the commonly available `--with dev` for modern Poetry (this is noted as an assumption).
+- I did **not** add Postgres support or modify code/config to support external DBs — docs explicitly state SQLite is the default and that Postgres is not integrated.
+- I did not modify pyproject.toml to add tools (e.g., `black`, `ruff`) as dev dependencies because the task forbids changing code/packaging/config defaults. The docs instruct how to install those tools if desired.
+
+---
+
+If you want, I can:
+1. Open a short PR message and commit description for these doc changes. ✅  
+2. Add a short "Troubleshooting" section with common errors (e.g., Windows env var tips, file permissions). 💡
+
+Would you like me to prepare the PR body and checklist next?
+
+Made changes.
