@@ -4,32 +4,31 @@ This doc describes how to set up TaskForge for local development.
 
 ## Prerequisites
 
-- Python
-- Docker (for the local database)
+- Python >= 3.10
 
 ## Install
 
-Create a virtualenv and install dependencies:
+Install dependencies and the package in editable mode:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
+```
+
+For development dependencies:
+
+```bash
+pip install -e .[dev]
 ```
 
 ## Database
 
-Start Postgres:
+TaskForge uses SQLite for local development. Initialize the database:
 
 ```bash
-docker compose up -d db
+taskforge init-db
 ```
 
-Then run migrations:
-
-```bash
-taskforge init
-```
+The database file will be created at `./taskforge.db` by default. You can customize the path with the `TASKFORGE_DB_PATH` environment variable.
 
 ## Run locally
 
@@ -39,13 +38,13 @@ Start the worker first:
 taskforge run-worker
 ```
 
-Then start the API server:
+Then start the API server in another terminal:
 
 ```bash
-uvicorn taskforge.api:app --reload --port 8000
+taskforge serve --port 8000
 ```
 
 ## Environment variables
 
-- `TASKFORGE_DB`
-- `TASKFORGE_POLL_INTERVAL`
+- `TASKFORGE_DB_PATH`: Path to the SQLite database file (default: `./taskforge.db`)
+- `TASKFORGE_POLL_INTERVAL_S`: Polling interval for the worker in seconds (default: `0.25`)
