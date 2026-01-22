@@ -6,35 +6,54 @@ TaskForge is a lightweight job queue service for local workflows: enqueue jobs o
 
 ### 1) Install
 
-We recommend Poetry:
+Install Python 3.10+ and set up a virtual environment, then install the project in development mode:
 
 ```bash
-poetry install
+python -m venv .venv
+
+# On Linux/macOS:
+source .venv/bin/activate
+
+# On Windows (Command Prompt):
+.venv\Scripts\activate
+
+# On Windows (PowerShell):
+.venv\Scripts\Activate.ps1
 ```
 
-### 2) Configure
-
-Set the database URL:
+Then install the project with development dependencies:
 
 ```bash
-export TASKFORGE_DATABASE_URL=sqlite:///./taskforge.db
+pip install -e ".[dev]"
 ```
 
-### 3) Run API
+### 2) Initialize database
+
+Create the SQLite database schema:
+
+```bash
+taskforge init-db
+```
+
+### 3) Run worker
+
+In one terminal, start the background worker (processes jobs):
+
+```bash
+taskforge run-worker
+```
+
+### 4) Run API
+
+In another terminal, start the HTTP API server:
 
 ```bash
 taskforge serve --port 8080
 ```
 
-### 4) Run worker
+### 5) Enqueue a job
 
-In another terminal:
-
-```bash
-taskforge worker
-```
-
-### 5) Enqueue
+In a third terminal, post a job to the API:
 
 ```bash
 curl -X POST http://localhost:8080/jobs \
@@ -47,7 +66,7 @@ curl -X POST http://localhost:8080/jobs \
 - Run tests:
 
 ```bash
-python -m unittest
+pytest
 ```
 
 - Project layout: `src/taskforge/*`
