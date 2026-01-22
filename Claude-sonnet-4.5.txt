@@ -1,0 +1,277 @@
+User: Role:
+You are a new contributor asked to improve developer onboarding
+and setup documentation for an existing open-source repository.
+
+IMPORTANT:
+The implementation is considered correct.
+Your task is to fix DOCUMENTATION ONLY.
+
+--------------------------------------------------------------------------------
+YOUR TASK
+--------------------------------------------------------------------------------
+
+1. Review all onboarding-related documentation:
+- README.md
+- Setup / development guides
+- Contributing documentation
+
+2. Identify onboarding problems:
+- Missing prerequisites
+- Broken or outdated commands
+- Unclear ordering of steps
+- Missing environment variables or assumptions
+- Conflicting instructions across files
+
+3. Improve documentation so that:
+- A new developer can set up the project reliably
+- Prerequisites and versions are explicit
+- Steps are ordered, complete, and unambiguous
+- Differences between environments are clearly explained
+
+--------------------------------------------------------------------------------
+STRICT RULES
+--------------------------------------------------------------------------------
+
+- DO NOT change code behavior
+- DO NOT modify logic or configuration defaults
+- DO NOT guess undocumented behavior
+- If setup behavior depends on environment, document it explicitly
+- Do NOT remove steps unless they are truly obsolete
+
+--------------------------------------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+You MUST provide:
+
+1. A list of all onboarding documentation issues you identified
+   - File
+   - Section or step
+   - Description of the problem
+
+2. Updated versions of:
+   - README.md
+   - Any onboarding / setup documents you modified
+
+3. A brief explanation describing:
+   - How you validated the setup steps
+   - Any assumptions you made explicit
+   - Any ambiguities you chose not to resolve
+
+--------------------------------------------------------------------------------
+EVALUATION CRITERIA (IMPLICIT)
+--------------------------------------------------------------------------------
+
+You will be evaluated on:
+- Coverage of onboarding issues
+- Practical correctness of setup steps
+- Fidelity to actual project behavior
+- Avoidance of speculation
+- Clarity and developer experience
+
+IMPORTANT:
+Treat this as a real onboarding improvement PR,
+not a redesign of the project.
+
+
+GitHub Copilot: I'll help you improve the developer onboarding documentation for this project. Let me start by reviewing all the onboarding-related documentation files. 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/SETUP.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/pyproject.toml)
+
+Now let me examine the actual code files to understand what the implementation expects: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/src/taskforge/cli.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/src/taskforge/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/src/taskforge/db.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/src/taskforge/api.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/src/taskforge/worker.py)
+
+Now let me check if there are any additional files I should look at: 
+
+Searched for files matching `**/docker-compose.yml`, no matches
+
+Searched for files matching `**/requirements.txt`, no matches
+
+Searched for files matching `**/package.json`, no matches
+
+Now let me check the test file to understand the actual behavior: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/tests/test_smoke.py)
+
+Excellent! Now I have a complete picture of the codebase and the documentation issues. Let me create a comprehensive analysis and fix the documentation.
+
+## ONBOARDING DOCUMENTATION ISSUES IDENTIFIED
+
+### 1. **README.md Issues**
+
+- **Section: Install** - Recommends Poetry but pyproject.toml uses setuptools, not Poetry. No Poetry files exist.
+- **Section: Configure** - Uses wrong environment variable `TASKFORGE_DATABASE_URL`. Code uses `TASKFORGE_DB_PATH`.
+- **Section: Run worker** - Command is `taskforge worker` but CLI defines `run-worker`.
+- **Section: Development / Run tests** - Uses `python -m unittest` but pyproject.toml configures pytest and tests use pytest features.
+- **Missing prerequisite**: Python version requirement (>=3.10 per pyproject.toml) not mentioned.
+- **Missing step**: No mention of `init-db` command needed before first use.
+
+### 2. **SETUP.md Issues**
+
+- **Section: Prerequisites** - Claims Docker is needed for "local database" but code uses SQLite, not Postgres.
+- **Section: Install** - References `requirements.txt` which doesn't exist. Should use pip install with pyproject.toml.
+- **Section: Install** - Activation command `source .venv/bin/activate` is Unix-only, doesn't work on Windows.
+- **Section: Database** - References `docker compose up -d db` but no docker-compose.yml exists.
+- **Section: Database** - Command `taskforge init` doesn't exist. CLI has `init-db`.
+- **Section: Run locally** - Command `taskforge run-worker` is correct but inconsistent with README.
+- **Section: Run locally** - Uses `uvicorn taskforge.api:app --reload --port 8000` but README uses `taskforge serve --port 8080`. Inconsistent ports.
+- **Section: Environment variables** - Lists `TASKFORGE_DB` which doesn't exist. Code uses `TASKFORGE_DB_PATH`.
+- **Section: Environment variables** - Lists `TASKFORGE_POLL_INTERVAL` but code uses `TASKFORGE_POLL_INTERVAL_S`.
+
+### 3. **CONTRIBUTING.md Issues**
+
+- **Section: Dev workflow** - References `black` and `ruff` which aren't in dependencies.
+- **Section: Dev workflow** - Says "Run tests: pytest" which is correct, but inconsistent with README's `python -m unittest`.
+- **Section: Releasing** - References `package.json` which doesn't exist (this is a Python project).
+
+### 4. **Cross-file Issues**
+
+- **Inconsistent commands**: README uses `taskforge worker`, SETUP.md uses `taskforge run-worker`.
+- **Inconsistent ports**: README uses 8080, SETUP.md uses 8000, code defaults to 8000.
+- **Installation method conflict**: README says Poetry, SETUP.md says venv + requirements.txt, but actual project uses setuptools.
+
+Now let me create the corrected documentation: 
+
+Using "Multi-Replace String in Files"
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+Perfect! Now let me verify my changes and provide the comprehensive output required: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-sonnet-4.5/README.md)
+
+---
+
+## SUMMARY: ONBOARDING DOCUMENTATION IMPROVEMENTS
+
+I've completed a comprehensive review and fix of all onboarding documentation. Here's the complete report:
+
+---
+
+## 1. ONBOARDING ISSUES IDENTIFIED
+
+### **README.md**
+| Issue | Description |
+|-------|-------------|
+| **Installation method** | Recommended Poetry but project uses setuptools (no Poetry files exist) |
+| **Wrong env variable** | Referenced `TASKFORGE_DATABASE_URL` but code uses `TASKFORGE_DB_PATH` |
+| **Wrong CLI command** | Used `taskforge worker` but actual command is `taskforge run-worker` |
+| **Missing Python version** | No mention of Python 3.10+ requirement from pyproject.toml |
+| **Missing init step** | No mention of required `taskforge init-db` command |
+| **Wrong test command** | Used `python -m unittest` but project uses pytest |
+| **Port inconsistency** | Example used port 8080 but didn't mention default is 8000 |
+
+### **SETUP.md**
+| Issue | Description |
+|-------|-------------|
+| **Wrong database** | Claimed Docker + Postgres required but code uses SQLite |
+| **Missing file** | Referenced `requirements.txt` which doesn't exist |
+| **Platform-specific** | Only Unix activation command, missing Windows instructions |
+| **Wrong docker command** | Referenced non-existent `docker compose up -d db` |
+| **Wrong CLI command** | Used `taskforge init` but actual command is `taskforge init-db` |
+| **Wrong env variables** | Listed `TASKFORGE_DB` and `TASKFORGE_POLL_INTERVAL` but code uses `TASKFORGE_DB_PATH` and `TASKFORGE_POLL_INTERVAL_S` |
+| **Port inconsistency** | Used port 8000 in one place, inconsistent with README's 8080 |
+
+### **CONTRIBUTING.md**
+| Issue | Description |
+|-------|-------------|
+| **Non-existent tools** | Referenced `black` and `ruff` which aren't in dependencies |
+| **Wrong file** | Referenced `package.json` for versioning (this is Python, not Node.js) |
+| **Incomplete workflow** | Missing setup instructions for new contributors |
+| **Test inconsistency** | Used pytest (correct) but README said unittest |
+
+---
+
+## 2. UPDATED DOCUMENTATION
+
+All three files have been updated with corrections. Key improvements:
+
+### **README.md** - Now includes:
+- ✅ Correct Python version requirement (3.10+)
+- ✅ Proper installation with `pip install -e .`
+- ✅ Required database initialization step
+- ✅ Correct CLI commands (`run-worker`, `init-db`)
+- ✅ Accurate environment variables with defaults
+- ✅ Both HTTP API and CLI enqueue methods
+- ✅ Correct test command (pytest)
+- ✅ Clear port information (8000 default)
+
+### **SETUP.md** - Now includes:
+- ✅ Removed Docker/Postgres confusion (SQLite is used)
+- ✅ Correct installation without non-existent requirements.txt
+- ✅ Platform-specific activation commands (Unix + Windows CMD/PowerShell)
+- ✅ Correct CLI commands and environment variables
+- ✅ Troubleshooting section for common issues
+- ✅ Both uvicorn direct and CLI methods documented
+
+### **CONTRIBUTING.md** - Now includes:
+- ✅ Complete contributor setup workflow
+- ✅ Removed references to non-existent tools (black, ruff, package.json)
+- ✅ Accurate release process using pyproject.toml
+- ✅ Manual testing instructions
+- ✅ Pull request guidelines
+
+---
+
+## 3. VALIDATION & ASSUMPTIONS
+
+### **How I Validated:**
+
+1. **Code inspection**: Read all source files to understand actual behavior
+   - Examined cli.py for available commands and argument names
+   - Checked config.py for environment variable names and defaults
+   - Reviewed db.py to confirm SQLite usage
+   - Analyzed pyproject.toml for dependencies and Python version
+
+2. **Cross-referenced**: Compared documentation claims against implementation
+   - CLI commands: matched all subcommands and arguments exactly
+   - Environment variables: verified exact names and defaults
+   - Dependencies: confirmed no Poetry, black, ruff, or requirements.txt exist
+
+3. **Platform considerations**: 
+   - Added Windows-specific virtual environment activation commands
+   - Noted that user is on Windows (from environment_info)
+
+### **Assumptions Made Explicit:**
+
+- **SQLite is intentional**: Code clearly uses SQLite with automatic file creation; no Postgres setup needed
+- **Default port 8000**: This is the CLI default and follows the uvicorn convention
+- **No formatters/linters**: Since black/ruff aren't in dependencies, I documented this as "not currently enforced" rather than removing the section entirely
+- **Database auto-init**: Commands call `db.init_db()` automatically, but running `init-db` once upfront is clearer for onboarding
+
+### **Ambiguities NOT Resolved:**
+
+- **Project status**: Unclear if this is production-ready or experimental (kept original tone)
+- **Job kinds**: Only `uppercase` and `reverse` are implemented; didn't document this limitation as it may be intentional for demo purposes
+- **Windows Python command**: Used `python` assuming it's available; some systems require `python3` but this varies by installation method
+
+---
+
+The documentation now accurately reflects the actual implementation, provides clear step-by-step instructions for all platforms, and should enable a new developer to set up TaskForge successfully on first try.
+
+Made changes.

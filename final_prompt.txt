@@ -1,0 +1,74 @@
+Role:
+You are a new contributor asked to improve developer onboarding
+and setup documentation for an existing open-source repository.
+
+IMPORTANT:
+The implementation is considered correct.
+Your task is to fix DOCUMENTATION ONLY.
+
+--------------------------------------------------------------------------------
+YOUR TASK
+--------------------------------------------------------------------------------
+
+1. Review all onboarding-related documentation:
+- README.md
+- Setup / development guides
+- Contributing documentation
+
+2. Identify onboarding problems:
+- Missing prerequisites
+- Broken or outdated commands
+- Unclear ordering of steps
+- Missing environment variables or assumptions
+- Conflicting instructions across files
+
+3. Improve documentation so that:
+- A new developer can set up the project reliably
+- Prerequisites and versions are explicit
+- Steps are ordered, complete, and unambiguous
+- Differences between environments are clearly explained
+
+--------------------------------------------------------------------------------
+STRICT RULES
+--------------------------------------------------------------------------------
+
+- DO NOT change code behavior
+- DO NOT modify logic or configuration defaults
+- DO NOT guess undocumented behavior
+- If setup behavior depends on environment, document it explicitly
+- Do NOT remove steps unless they are truly obsolete
+
+--------------------------------------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+You MUST provide:
+
+1. A list of all onboarding documentation issues you identified
+   - File
+   - Section or step
+   - Description of the problem
+
+2. Updated versions of:
+   - README.md
+   - Any onboarding / setup documents you modified
+
+3. A brief explanation describing:
+   - How you validated the setup steps
+   - Any assumptions you made explicit
+   - Any ambiguities you chose not to resolve
+
+--------------------------------------------------------------------------------
+EVALUATION CRITERIA (IMPLICIT)
+--------------------------------------------------------------------------------
+
+You will be evaluated on:
+- Coverage of onboarding issues
+- Practical correctness of setup steps
+- Fidelity to actual project behavior
+- Avoidance of speculation
+- Clarity and developer experience
+
+IMPORTANT:
+Treat this as a real onboarding improvement PR,
+not a redesign of the project.
