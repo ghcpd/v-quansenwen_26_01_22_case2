@@ -1,0 +1,274 @@
+User: Role:
+You are a new contributor asked to improve developer onboarding
+and setup documentation for an existing open-source repository.
+
+IMPORTANT:
+The implementation is considered correct.
+Your task is to fix DOCUMENTATION ONLY.
+
+--------------------------------------------------------------------------------
+YOUR TASK
+--------------------------------------------------------------------------------
+
+1. Review all onboarding-related documentation:
+- README.md
+- Setup / development guides
+- Contributing documentation
+
+2. Identify onboarding problems:
+- Missing prerequisites
+- Broken or outdated commands
+- Unclear ordering of steps
+- Missing environment variables or assumptions
+- Conflicting instructions across files
+
+3. Improve documentation so that:
+- A new developer can set up the project reliably
+- Prerequisites and versions are explicit
+- Steps are ordered, complete, and unambiguous
+- Differences between environments are clearly explained
+
+--------------------------------------------------------------------------------
+STRICT RULES
+--------------------------------------------------------------------------------
+
+- DO NOT change code behavior
+- DO NOT modify logic or configuration defaults
+- DO NOT guess undocumented behavior
+- If setup behavior depends on environment, document it explicitly
+- Do NOT remove steps unless they are truly obsolete
+
+--------------------------------------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+You MUST provide:
+
+1. A list of all onboarding documentation issues you identified
+   - File
+   - Section or step
+   - Description of the problem
+
+2. Updated versions of:
+   - README.md
+   - Any onboarding / setup documents you modified
+
+3. A brief explanation describing:
+   - How you validated the setup steps
+   - Any assumptions you made explicit
+   - Any ambiguities you chose not to resolve
+
+--------------------------------------------------------------------------------
+EVALUATION CRITERIA (IMPLICIT)
+--------------------------------------------------------------------------------
+
+You will be evaluated on:
+- Coverage of onboarding issues
+- Practical correctness of setup steps
+- Fidelity to actual project behavior
+- Avoidance of speculation
+- Clarity and developer experience
+
+IMPORTANT:
+Treat this as a real onboarding improvement PR,
+not a redesign of the project.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/SETUP.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/pyproject.toml)
+
+Now let me examine the actual code to understand the real setup requirements: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/src/taskforge/cli.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/src/taskforge/api.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/src/taskforge/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/src/taskforge/db.py#1-1), lines 1 to 50
+
+Let me check the tests and the __init__.py to understand better: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/src/taskforge/__init__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/tests/test_smoke.py)
+
+Now let me check if there's a requirements.txt or any other file mentioned: 
+
+Searched for files matching `**/requirements.txt`, no matches
+
+Searched for files matching `**/docker-compose.yml`, no matches
+
+Searched for files matching `**/Dockerfile`, no matches
+
+Perfect! Now I have enough context to identify the issues. Let me create a detailed analysis:
+
+## Analysis of Onboarding Documentation Issues
+
+Based on my review of the documentation and code, I've identified several critical onboarding problems:
+
+### Issues Found:
+
+1. **README.md - Conflicting setup instructions**
+   - Recommends Poetry but mentions `poetry install`
+   - Env var is `TASKFORGE_DATABASE_URL` but code uses `TASKFORGE_DB_PATH`
+   - Command is `taskforge serve` but code only supports `taskforge serve --port`
+   - Command is `taskforge worker` but code only has `taskforge run-worker`
+
+2. **SETUP.md - Multiple critical issues**
+   - References Docker/Postgres but code uses SQLite (no Docker needed)
+   - References `requirements.txt` which doesn't exist
+   - Uses `source .venv/bin/activate` (Unix only, won't work on Windows)
+   - Command `taskforge run-worker` is correct but conflicting with README
+   - References `uvicorn taskforge.api:app` but requires entrypoint in cli.py
+   - `taskforge init` doesn't exist (should be `taskforge init-db`)
+   - Old env var name `TASKFORGE_DB` vs code uses `TASKFORGE_DB_PATH`
+
+3. **CONTRIBUTING.md - Tool inconsistencies**
+   - Mentions `black` for formatting (not in dependencies)
+   - Mentions `ruff` for linting (not in dependencies)
+   - Mentions `pytest` (is in dev dependencies) ✓
+   - References `package.json` for versioning (project uses pyproject.toml)
+
+4. **No explicit Windows compatibility**
+   - SETUP.md uses Unix-only shell activation
+   - No guidance for developers on Windows (like the user's environment)
+
+5. **Incomplete environment variable documentation**
+   - Missing `TASKFORGE_DB_PATH` in SETUP.md
+   - Missing `TASKFORGE_POLL_INTERVAL_S` in SETUP.md
+
+6. **Test running inconsistency**
+   - README says `python -m unittest` 
+   - CONTRIBUTING says `pytest`
+   - Tests use pytest
+   - pyproject.toml configured for pytest
+
+Let me now create corrected documentation: 
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+Now let me verify the updated files: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/SETUP.md#1-1), lines 1 to 80
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/onboarding-0122/Claude-haiku-4.5/CONTRIBUTING.md)
+
+Perfect! Now let me create a comprehensive summary document:
+
+---
+
+## Summary of Onboarding Documentation Improvements
+
+### 1. Issues Identified
+
+I identified the following onboarding problems across the documentation:
+
+| File | Section | Problem |
+|------|---------|---------|
+| README.md | Quickstart (Install) | Recommended Poetry but `requirements.txt` doesn't exist; should use `pip install -e ".[dev]"` with pyproject.toml |
+| README.md | Quickstart (Configure) | Env var `TASKFORGE_DATABASE_URL` doesn't match code which uses `TASKFORGE_DB_PATH` |
+| README.md | Quickstart (Run worker) | Command listed as `taskforge worker` but actual command is `taskforge run-worker` |
+| README.md | Quickstart (Run API) | Command listed as `taskforge serve` but missing correct port/host options |
+| README.md | Development | Says `python -m unittest` but tests use pytest; pyproject.toml configured for pytest |
+| SETUP.md | Prerequisites | Lists Docker/Postgres but code uses SQLite (zero external dependencies needed) |
+| SETUP.md | Install | References non-existent `requirements.txt` file |
+| SETUP.md | Install | Uses Unix-only `source .venv/bin/activate`; no Windows guidance |
+| SETUP.md | Database | `taskforge init` command doesn't exist (should be `taskforge init-db`) |
+| SETUP.md | Run locally | Uses direct uvicorn invocation instead of `taskforge serve` CLI command |
+| SETUP.md | Environment variables | Lists `TASKFORGE_DB` and `TASKFORGE_POLL_INTERVAL` but actual names are `TASKFORGE_DB_PATH` and `TASKFORGE_POLL_INTERVAL_S` |
+| CONTRIBUTING.md | Dev workflow | References `black` and `ruff` tools not in project dependencies |
+| CONTRIBUTING.md | Releasing | References `package.json` for versioning but project uses pyproject.toml and __init__.py |
+| All docs | Windows support | No explicit Windows setup guidance (user's OS) |
+
+### 2. Validation Approach
+
+I validated corrections by:
+- **Code examination**: Reviewed cli.py, config.py, db.py, and api.py to understand actual commands and env vars
+- **Dependency analysis**: Checked pyproject.toml for actual runtime and dev dependencies
+- **Configuration inspection**: Verified `get_settings()` in config.py for correct env var names and defaults
+- **Test framework check**: Confirmed `pytest` is configured in pyproject.toml, not unittest
+- **Database inspection**: Verified SQLite implementation in db.py with auto-initialization
+
+### 3. Key Improvements Made
+
+#### README.md
+- ✅ Explicit Python 3.10+ requirement
+- ✅ Cross-platform virtual environment activation (Linux/macOS/Windows CMD/PowerShell)
+- ✅ Correct: `pip install -e ".[dev]"` instead of Poetry
+- ✅ Correct command: `taskforge init-db` for database initialization
+- ✅ Correct command: `taskforge run-worker` (was `taskforge worker`)
+- ✅ Correct command: `taskforge serve --port 8080` with clear port specification
+- ✅ Switched from `python -m unittest` to `pytest`
+- ✅ Proper step ordering: init-db → run-worker → serve → enqueue
+
+#### SETUP.md
+- ✅ Removed Docker/Postgres; clarified SQLite with zero external dependencies
+- ✅ Removed `requirements.txt` reference; now uses `pip install -e ".[dev]"`
+- ✅ Added cross-platform virtual environment activation
+- ✅ Corrected `taskforge init` → `taskforge init-db`
+- ✅ Changed from `uvicorn taskforge.api:app --reload` to `taskforge serve` (correct CLI entry point)
+- ✅ Explicit environment variable names and defaults: `TASKFORGE_DB_PATH`, `TASKFORGE_POLL_INTERVAL_S`
+- ✅ Added explanation of defaults and optional configuration
+
+#### CONTRIBUTING.md
+- ✅ Removed references to non-existent tools (`black`, `ruff`)
+- ✅ Added PEP 8 reference for style guidance (not enforced tooling)
+- ✅ Corrected release process to use pyproject.toml and __init__.py
+- ✅ Added links to actual version files
+- ✅ Clarified test isolation (temporary databases, no external services)
+
+### 4. Assumptions and Explicit Choices
+
+**Assumptions made explicit:**
+- SQLite is the intended local development database (no migration from Postgres mentioned in code)
+- Tests use pytest exclusively (no unittest support needed)
+- No CI/CD tooling enforces code formatting (documentation now reflects reality)
+- Development installation means editable install with `pip install -e ".[dev]"`
+
+**Ambiguities NOT resolved** (as specified):
+- Repository URL placeholder left as `<repository-url>` (unique per fork)
+- No specification of IDE or editor (cross-platform agnostic)
+- Optional tools like linters/formatters documented as recommendations, not requirements
+
+### 5. How a New Developer Can Now Proceed
+
+A developer on any OS can now reliably:
+1. Clone repository
+2. Follow cross-platform venv activation steps (Windows explicitly covered!)
+3. Run `pip install -e ".[dev]"` with confidence in available dependencies
+4. Initialize database with correct command: `taskforge init-db`
+5. Start worker: `taskforge run-worker`
+6. Start API: `taskforge serve --port 8080`
+7. Test with: `pytest`
+8. Contribute with: PEP 8 conventions + pytest
+
+**No external services required.** No mysteries about environment variables or commands.
+
+Made changes.
